@@ -88,16 +88,16 @@ def test_run_all_end_to_end(tmp_path):
         {"id": qid, "setting": "greedy", "number_text": "9.5%", "value": 9.5, "char_start": 34, "char_end": 38,
          "tok_start": 11, "tok_end": 13, "label": "fabricated"},
     ]
-    (tmp_path / "numbers_greedy.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
-    (tmp_path / "answers_greedy.jsonl").write_text(json.dumps({"id": qid, "answer_text": answer}) + "\n")
+    (tmp_path / "numbers_greedy.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    (tmp_path / "answers_greedy.jsonl").write_text(json.dumps({"id": qid, "answer_text": answer}) + "\n", encoding="utf-8")
     (tmp_path / "subset.jsonl").write_text(json.dumps({
         "id": qid, "question": "growth?", "gold_answer": 0.0807692, "gold_program": "subtract(4215, 3900), divide(#0, 3900)",
         "gold_steps": [315.0, 0.0807692], "context_text": "revenue | 2009 | 4215\nrevenue | 2008 | 3900"}) + "\n")
-    with open(tmp_path / "results.csv", "w", newline="") as f:
+    with open(tmp_path / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["detector", "val_auroc", "threshold"])
         w.writeheader()
         w.writerows({"detector": d, "val_auroc": 0.9 if d == "lookback" else 0.5, "threshold": 0.5} for d in DETECTORS)
-    with open(tmp_path / "test_scores.csv", "w", newline="") as f:
+    with open(tmp_path / "test_scores.csv", "w", newline="", encoding="utf-8") as f:
         cols = ["setting", "row", "id", "report", "label"] + [c for d in DETECTORS for c in (d, f"{d}_flagged")]
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -115,7 +115,7 @@ def test_run_all_end_to_end(tmp_path):
     assert fp[0]["answer_marked"] == "Numbers: ⟦4,215⟧ and 3,900. Growth: 9.5%."
     assert fp[0]["report_lines"] == "revenue | 2009 | 4215"
     assert fn[0]["answer_labels"] == "4,215 copied · 3,900 copied · 9.5% fabricated"
-    md = (tmp_path / "out" / "b5_examples.md").read_text()
+    md = (tmp_path / "out" / "b5_examples.md").read_text(encoding="utf-8")
     assert "False positive 1" in md and "False negative 1" in md
     pytest.importorskip("matplotlib")
     assert (tmp_path / "out" / "b5_scores_by_label.png").stat().st_size > 0

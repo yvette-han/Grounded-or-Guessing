@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--tokenizer", default=None, help="tokenizer name or local path (default: the config model)")
     args = ap.parse_args()
 
-    with open(args.config) as f:
+    with open(args.config, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     from transformers import AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer or cfg["model"])
@@ -66,7 +66,7 @@ def main():
     download(args.raw_dir)
     items = []
     for name in TATQA_FILES:
-        with open(args.raw_dir / f"{name}.json") as f:
+        with open(args.raw_dir / f"{name}.json", encoding="utf-8") as f:
             items += json.load(f)
     records, not_reproduced = convert(items)
     print(f"TAT-QA: {sum(len(it['questions']) for it in items)} questions; {len(records)} arithmetic "
@@ -85,7 +85,7 @@ def main():
     eligible.sort(key=lambda e: e[0]["id"])
     sample = sorted(random.Random(cfg["seed"]).sample(eligible, n_questions), key=lambda e: e[0]["id"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         for r, _, _ in sample:
             f.write(json.dumps(r) + "\n")
 
