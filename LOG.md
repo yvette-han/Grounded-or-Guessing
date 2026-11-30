@@ -83,3 +83,6 @@ _Person A (Eduardo) adds run notes and counts here (one line each, dated)._
 ## Run notes: Person B
 
 _Person B (Yvette) adds run notes and counts here (one line each, dated)._
+
+- Nov 30: B-3 generation (RTX 4060 Laptop GPU, fp16, batch 8, max_new_tokens 512), 1,000 answers each, re-tokenization problems 0: temp07 mean 204.9 new tokens, 14 cut at 512, 10.3 numbers per answer, 9 with none; temp12 (31:12) mean 244.3, 217 cut, 8.8, 21 with none; topp09 (24:14) mean 197.7, 10 cut, 10.0, 9 with none.
+- Nov 30: B-6 labels (provisional, pre-hand-check rules): temp07 1,000 answers, 991 with numbers, 10,321 numbers: copied 5,401 (52.3%), computed 1,118 (10.8%), question 50 (0.5%), constant 1,708 (16.5%), wrong_calc 355 (3.4%), fabricated 1,689 (16.4%). temp12: 979 with numbers, 8,757 numbers: copied 4,091 (46.7%), computed 490 (5.6%), question 23 (0.3%), constant 1,487 (17.0%), wrong_calc 419 (4.8%), fabricated 2,247 (25.7%). topp09: 991 with numbers, 9,977 numbers: copied 5,157 (51.7%), computed 996 (10.0%), question 34 (0.3%), constant 1,641 (16.4%), wrong_calc 344 (3.4%), fabricated 1,805 (18.1%).
