@@ -9,15 +9,15 @@ from common.io import check_model, load_config, run_dir
 
 
 def test_load_config_extends_overrides_only_named_keys(tmp_path):
-    (tmp_path / "base.yaml").write_text("model: A\nseed: 354\ndecoding:\n  greedy: {do_sample: false}\n")
+    (tmp_path / "base.yaml").write_text("model: A\nseed: 354\ndecoding:\n  greedy: {do_sample: false}\n", encoding="utf-8")
     (tmp_path / "sub").mkdir()
-    (tmp_path / "sub" / "other.yaml").write_text("extends: ../base.yaml\nmodel: B\nrun_name: b\n")
+    (tmp_path / "sub" / "other.yaml").write_text("extends: ../base.yaml\nmodel: B\nrun_name: b\n", encoding="utf-8")
     cfg = load_config(tmp_path / "sub" / "other.yaml")
     assert cfg == {"model": "B", "seed": 354, "decoding": {"greedy": {"do_sample": False}}, "run_name": "b"}
 
 
 def test_load_config_without_extends_is_plain_yaml(tmp_path):
-    (tmp_path / "c.yaml").write_text("model: A\n")
+    (tmp_path / "c.yaml").write_text("model: A\n", encoding="utf-8")
     assert load_config(tmp_path / "c.yaml") == {"model": "A"}
 
 
@@ -45,7 +45,7 @@ def test_generate_resume_refuses_other_model(tmp_path):
     from gen.generate import read_done
 
     path = tmp_path / "answers_greedy.jsonl"
-    path.write_text(json.dumps({"id": "q1", "model": "A"}) + "\n")
+    path.write_text(json.dumps({"id": "q1", "model": "A"}) + "\n", encoding="utf-8")
     assert read_done(path, "A") == {"q1"}
     assert read_done(path) == {"q1"}
     with pytest.raises(SystemExit):

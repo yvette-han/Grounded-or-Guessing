@@ -153,7 +153,7 @@ def find_counterpart(before_text, before_start, after_text, after_records):
 
 def head_from_csv(path):
     """The top lookback head (layer, head) in analysis/figures/stage2_heads.csv."""
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["feature_set"] == "lookback":
                 return int(r["layer"]), int(r["head"])
@@ -312,9 +312,9 @@ def run_hints(cfg, args):
         print(f"  hint {k} ({qid}): {focus['label']} {focus['number_text']!r} -> "
               f"{cp['label'] + ' ' + repr(cp['number_text']) if cp else 'no number'}")
 
-    with open(args.out_dir / "answers.jsonl", "w") as f:
+    with open(args.out_dir / "answers.jsonl", "w", encoding="utf-8") as f:
         f.writelines(json.dumps(a) + "\n" for a in new_answers)
-    with open(args.out_dir / "numbers.jsonl", "w") as f:
+    with open(args.out_dir / "numbers.jsonl", "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r) + "\n" for r in new_numbers)
     if results:
         write_csv(args.out_dir / "hint_results.csv", results)

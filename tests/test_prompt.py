@@ -94,7 +94,7 @@ def test_encode_with_real_model_tokenizer():
     try:
         import yaml
         from transformers import AutoTokenizer
-        with open("config.yaml") as f:
+        with open("config.yaml", encoding="utf-8") as f:
             model = yaml.safe_load(f)["model"]
         tok = AutoTokenizer.from_pretrained(model)
     except Exception as exc:  # offline or blocked

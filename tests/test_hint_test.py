@@ -80,8 +80,8 @@ def test_main_follows_extends_and_run_name(tmp_path, monkeypatch):
     from analysis import hint_test
     root = Path(hint_test.__file__).resolve().parents[1]
     cfg = tmp_path / "other.yaml"
-    cfg.write_text(f"extends: {root / 'config.yaml'}\nmodel: some/other-model\nrun_name: zz_test_run\n")
+    cfg.write_text(f"extends: {root / 'config.yaml'}\nmodel: some/other-model\nrun_name: zz_test_run\n", encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["hint_test.py", "candidates", "--config", str(cfg)])
     with pytest.raises(FileNotFoundError) as err:
         hint_test.main()
-    assert "labels/zz_test_run" in str(err.value)
+    assert "labels/zz_test_run" in str(err.value).replace("\\\\", "/").replace("\\", "/")   # Windows paths use \\

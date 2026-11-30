@@ -159,7 +159,7 @@ def plot_lookback(path, lookback, title):
 # Model run -----------------------------------------------------------------
 
 def load_example(subset_path, example_id):
-    with open(subset_path) as f:
+    with open(subset_path, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
     if example_id:
         return next(r for r in rows if r["id"] == example_id)

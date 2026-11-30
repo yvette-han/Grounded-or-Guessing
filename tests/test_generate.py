@@ -36,7 +36,7 @@ def test_generation_kwargs_rejects_bad_settings():
 
 
 def test_every_config_setting_is_valid():
-    with open("config.yaml") as f:
+    with open("config.yaml", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     for name, setting in cfg["decoding"].items():
         kw = generation_kwargs(setting, cfg["max_new_tokens"])
@@ -77,7 +77,7 @@ def test_chunks():
 
 def test_read_done_drops_half_written_line(tmp_path):
     path = tmp_path / "answers.jsonl"
-    path.write_text(json.dumps({"id": "a"}) + "\n" + json.dumps({"id": "b"}) + "\n" + '{"id": "c", "ans')
+    path.write_text(json.dumps({"id": "a"}) + "\n" + json.dumps({"id": "b"}) + "\n" + '{"id": "c", "ans', encoding="utf-8")
     assert read_done(path) == {"a", "b"}
-    assert path.read_text().splitlines() == [json.dumps({"id": "a"}), json.dumps({"id": "b"})]
+    assert path.read_text(encoding="utf-8").splitlines() == [json.dumps({"id": "a"}), json.dumps({"id": "b"})]
     assert read_done(tmp_path / "missing.jsonl") == set()

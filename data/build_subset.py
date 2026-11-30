@@ -56,7 +56,7 @@ def download_finqa(raw_dir):
 def load_finqa(raw_dir):
     examples = []
     for name in FINQA_FILES:
-        with open(raw_dir / f"{name}.json") as f:
+        with open(raw_dir / f"{name}.json", encoding="utf-8") as f:
             examples += json.load(f)
     return examples
 
@@ -79,7 +79,7 @@ def main():
                     help="tokenizer name or local path (default: the config model)")
     args = ap.parse_args()
 
-    with open(args.config) as f:
+    with open(args.config, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     from transformers import AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer or cfg["model"])
@@ -131,7 +131,7 @@ def main():
     fields = ["id", "report_key", "split", "question", "context_text",
               "gold_answer", "gold_program", "gold_steps"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         for r in sample:
             f.write(json.dumps({k: r[k] for k in fields}) + "\n")
 

@@ -6,7 +6,7 @@ from collections import OrderedDict
 
 def read_jsonl(path):
     """All records of a .jsonl file, skipping blank lines."""
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
@@ -32,7 +32,7 @@ def load_config(path):
     from pathlib import Path
 
     path = Path(path)
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f) or {}
     base = cfg.pop("extends", None)
     if base:

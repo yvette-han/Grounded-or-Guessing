@@ -202,7 +202,7 @@ def run_all(cfg, subset_path, answers_dir, labels_dir, detector_dir, out_dir, de
     """Write every B5 output. Returns (detector, examples, score summary)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    with open(Path(detector_dir) / "results.csv", newline="") as f:
+    with open(Path(detector_dir) / "results.csv", newline="", encoding="utf-8") as f:
         results = list(csv.DictReader(f))
     detector = detector or choose_detector(results)
     threshold = float(next(r for r in main_task_rows(results) if r["detector"] == detector)["threshold"])
@@ -222,7 +222,7 @@ def run_all(cfg, subset_path, answers_dir, labels_dir, detector_dir, out_dir, de
     summary = score_summary(ts, detector)
     if examples:
         _write_csv(out_dir / "b5_examples.csv", examples)
-    (out_dir / "b5_examples.md").write_text(examples_markdown(examples, detector, threshold))
+    (out_dir / "b5_examples.md").write_text(examples_markdown(examples, detector, threshold), encoding="utf-8")
     _write_csv(out_dir / "b5_scores_by_label.csv", summary)
     plot_scores(out_dir / "b5_scores_by_label.png", ts, detector, threshold)
     return detector, examples, summary

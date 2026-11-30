@@ -87,7 +87,7 @@ def test_differs_from_greedy():
 
 
 def _write_jsonl(path, rows):
-    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
 
 
 def test_build_table_uses_common_questions(tmp_path):

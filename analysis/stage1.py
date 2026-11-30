@@ -173,7 +173,7 @@ def write_outputs(rows, info, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     fields = list(dict.fromkeys(k for r in rows for k in r))
-    with open(out_dir / "stage1_table.csv", "w", newline="") as f:
+    with open(out_dir / "stage1_table.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -198,7 +198,7 @@ def write_outputs(rows, info, out_dir):
             f"| {pct(r.get('fabricated_share'))} | {ci(r, 'fabricated_ci_low', 'fabricated_ci_high')} "
             f"| {pct(r.get('answers_with_fabricated'))} | {pct(r.get('differs_from_greedy'))} "
             f"| {r['mean_new_tokens']:.0f} | {pct(r['cut_at_max'])} |")
-    (out_dir / "stage1_table.md").write_text("\n".join(lines) + "\n")
+    (out_dir / "stage1_table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     plot_bars(out_dir / "stage1_bars.png", rows, info)
 
 
@@ -263,7 +263,7 @@ def main():
 
     rows, info = build_table(cfg, args.subset, args.answers_dir, args.labels_dir, seed=cfg["seed"])
     write_outputs(rows, info, args.out_dir)
-    print((args.out_dir / "stage1_table.md").read_text())
+    print((args.out_dir / "stage1_table.md").read_text(encoding="utf-8"))
     print(f"mean number of different final answers per question across "
           f"{len(info['settings'])} settings: {info['mean_distinct_finals']:.2f}")
     if info["missing_answers"]:

@@ -55,7 +55,7 @@ BLUE_RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "
 
 def read_test_scores(path):
     """detector/test_scores.csv as a dict of arrays."""
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     out = {k: np.array([r[k] for r in rows]) for k in ("setting", "id", "report", "label")}
     out["row"] = np.array([int(r["row"]) for r in rows])
@@ -328,7 +328,7 @@ def plot_bridge(path, bridge_rows, settings):
 # Run -----------------------------------------------------------------------
 
 def _write_csv(path, rows):
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
         w.writeheader()
         w.writerows(rows)
@@ -364,7 +364,7 @@ def run_all(cfg, subset_path, features_dir, baseline_dir, detector_dir, out_dir,
     ts = read_test_scores(Path(detector_dir) / "test_scores.csv")
     tables["rq2"] = rq2_table(ts, n_boot, seed)
     _write_csv(out_dir / "stage2_rq2.csv", tables["rq2"])
-    (out_dir / "stage2_rq2.md").write_text(_rq2_markdown(tables["rq2"]))
+    (out_dir / "stage2_rq2.md").write_text(_rq2_markdown(tables["rq2"]), encoding="utf-8")
 
     # RQ3: same numbers and settings as B3
     settings = [s for s in cfg["decoding"]
@@ -373,7 +373,7 @@ def run_all(cfg, subset_path, features_dir, baseline_dir, detector_dir, out_dir,
                    for s in settings}
     data = pool(per_setting, {i: q["split"] for i, q in questions.items()}, report_of)
     data = subset(data, finite_mask(data))
-    with open(Path(detector_dir) / "results.csv", newline="") as f:
+    with open(Path(detector_dir) / "results.csv", newline="", encoding="utf-8") as f:
         b3 = {r["detector"]: r for r in csv.DictReader(f) if r.get("task", MAIN_TASK) == MAIN_TASK}
     layer_rows, head_rows, topk_rows, importances = [], [], [], {}
     for fs in RQ3_DETECTORS:

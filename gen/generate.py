@@ -95,7 +95,7 @@ def read_done(path, model=None):
     `model`, stops if the file holds answers from a different model."""
     if not path.exists():
         return set()
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
     good = []
     for line in lines:
@@ -104,7 +104,7 @@ def read_done(path, model=None):
         except json.JSONDecodeError:
             pass
     if len(good) != len([line for line in lines if line.strip()]):
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r) + "\n" for r in good)
     if model is not None:
         check_model(good, model, path)
@@ -146,7 +146,7 @@ def main():
     gen_kwargs = generation_kwargs(cfg["decoding"][args.setting], cfg["max_new_tokens"])
     chat_template = cfg.get("chat_template", True)
 
-    with open(args.subset) as f:
+    with open(args.subset, encoding="utf-8") as f:
         questions = {r["id"]: r for r in map(json.loads, f)}
     out_path = args.out_dir / f"answers_{args.setting}.jsonl"
     if args.overwrite and out_path.exists():
@@ -183,7 +183,7 @@ def main():
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     retok_problems = 0
-    with open(out_path, "a") as out:
+    with open(out_path, "a", encoding="utf-8") as out:
         for batch in tqdm(chunks(todo, args.batch_size), unit="batch"):
             encs = [encode(tokenizer, questions[i]["question"], questions[i]["context_text"], chat_template)
                     for i in batch]
@@ -217,7 +217,7 @@ def main():
                 }) + "\n")
             out.flush()
 
-    with open(out_path) as f:
+    with open(out_path, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
     n = len(rows)
     n_nums = [len(extract_numbers(r["answer_text"])) for r in rows]

@@ -163,10 +163,10 @@ def main():
     args.answers_dir = args.answers_dir or run_dir(cfg, ROOT, "gen")
     args.out_dir = args.out_dir or run_dir(cfg, ROOT, "labels")
     tol = cfg["label_tolerance"]
-    with open(args.subset) as f:
+    with open(args.subset, encoding="utf-8") as f:
         questions = {r["id"]: r for r in map(json.loads, f)}
     answers_path = args.answers_dir / f"answers_{args.setting}.jsonl"
-    with open(answers_path) as f:
+    with open(answers_path, encoding="utf-8") as f:
         answers = {r["id"]: r for r in map(json.loads, f)}
     if not args.tokenizer:
         check_model(answers.values(), cfg["model"], answers_path)
@@ -183,7 +183,7 @@ def main():
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out_path = args.out_dir / f"numbers_{args.setting}.jsonl"
-    with open(out_path, "w") as f:
+    with open(out_path, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r) + "\n" for r in records)
 
     counts = Counter(r["label"] for r in records)
