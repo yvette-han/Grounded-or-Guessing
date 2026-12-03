@@ -2,7 +2,7 @@
 
 README §3: AI may write the code, but *"the analysis and the knowledge that you produce must be your own."* This file lists that work, plus the AI-written code we must understand. Claude adds items as it writes code; we tick them off. How to run each step: `MANUAL_STEPS.md`.
 
-_Last updated: Nov 30 (greedy and beam5 feature files finished and checked: section 3 row B1–B2; Nov 23: A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
+_Last updated: Dec 3 (Yvette's Nov 30–Dec 2 runs: temp07, temp12, topp09 generated, labeled and scored for confidence; features for all five settings; provisional B3, B4, B5 runs: section 3 rows A3, A4, A7, B1–B2, B3, B4, B5). Nov 30: greedy and beam5 feature files finished and checked (section 3 row B1–B2); Nov 23: A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
 
 ## This week: Yvette (Thu Nov 5 – Sun Nov 8)
 
@@ -179,20 +179,20 @@ Claude makes the plots and tables; reading them and drawing conclusions is ours.
 | Step | What's ours | Who | Status |
 |---|---|---|---|
 | A1 | Run `data/build_subset.py`; fill the A1 stats line in `LOG.md` (a run) | A | ✅ done Nov 6 (`data/finqa_subset.jsonl`, stats in `LOG.md`) |
-| A3 | Run `gen/generate.py` for your settings; greedy `--limit 50` first (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: ✅ greedy and beam5 done (1,000 each, Nov 6–7; stats in `LOG.md`) · B: 🟢 ready to run |
+| A3 | Run `gen/generate.py` for your settings; greedy `--limit 50` first (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: ✅ greedy and beam5 done (1,000 each, Nov 6–7; stats in `LOG.md`) · B: ✅ temp07, temp12, topp09 done (1,000 each, Nov 30; stats in `LOG.md`) |
 | B0 | Run `analysis/b0_attention_plot.py` (after A1); explain the plot to professor: what the heads attend to | B | 🟢 ready to run |
-| A4 | Run `labels/label.py` for your settings; label counts into `LOG.md` (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: 🟢 greedy and beam5 labeled Nov 23, **provisional** (pre-hand-check rules; counts in `LOG.md`) · B: ⏳ needs B-3 |
+| A4 | Run `labels/label.py` for your settings; label counts into `LOG.md` (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: 🟢 greedy and beam5 labeled Nov 23, **provisional** (pre-hand-check rules; counts in `LOG.md`) · B: 🟢 temp07, temp12, topp09 labeled Nov 30, **provisional** (counts in `LOG.md`) |
 | A5 | Hand-label the same 50 numbers without seeing the auto labels; run `labels/agreement.py`; go through the disagreements; if under ~90%, decide how §6.3 changes | both | 🟢 `labels/handcheck.csv` ready (Nov 6) |
 | A6 | RQ0: what decoding does to accuracy and fabrication, and why ("Our reading" in `analysis/stage1.ipynb`) | A | 🟢 provisional greedy + beam5 table, chart and executed notebook (Nov 23); final needs B-6 and the hand-check rules |
 | A6 | Stage 1 error analysis (Nov 23–29) | A | ⏳ needs A6 results |
-| A7 | Run `baseline/confidence.py` for your settings (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: 🟢 greedy and beam5 done Nov 23, **provisional** (fixed-code labels; UNLV GPU) · B: ⏳ needs B-6 |
-| B1–B2 | `features/extract.py --limit 20`: row sums ~1, lookback within 0–1 (B1 done); then the full run for your settings (B2 done) | B: the check · A, B: full runs | 🟢 greedy and beam5 full runs done (Nov 30, provisional labels; `LOG.md`) · ⏳ temp07, temp12, topp09 |
+| A7 | Run `baseline/confidence.py` for your settings (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: 🟢 greedy and beam5 done Nov 23, **provisional** (fixed-code labels; UNLV GPU) · B: 🟢 temp07, temp12, topp09 done Nov 30, **provisional** (RTX 4060 Laptop; `LOG.md`) |
+| B1–B2 | `features/extract.py --limit 20`: row sums ~1, lookback within 0–1 (B1 done); then the full run for your settings (B2 done) | B: the check · A, B: full runs | ✅ B1 check done (Nov 30, `LOG.md`) · 🟢 full runs done for all five settings, **provisional** labels (`LOG.md`): greedy and beam5 by both of us with identical counts, temp07, temp12, topp09 by Yvette (Nov 30). Feature files are shared through the `GoG-shared` Drive folder, not git |
 | Papers | Read the related papers: how they aggregate attention into features for hallucination detection, and which features we replicate. What we learned about the area goes in the report (office hours, `LOG.md`) | both | 🟢 ready |
-| B3 | Read `detector/results.csv` (both tasks): which detectors beat the confidence baseline, given the CIs; and the 3-way confusion matrix (`three_way_confusion.png`) | B | ⏳ needs A7, B2 |
-| B4 | **RQ2 (main contribution):** do detectors flag correct computed numbers, and does that support the hypothesis? (RQ2 cell in `analysis/stage2.ipynb`) | B | ⏳ needs B3 |
-| B4 | RQ3: which layers and heads carry the signal; does a top-100-head detector keep most of the AUROC? (RQ3 cell) | B | ⏳ needs B3 |
-| B4 | Bridge: does the lookback ratio fall as temperature rises? (bridge cell) | B | ⏳ needs B2 |
-| B5 | Explain 10 false positives, 10 false negatives, and where `wrong_calc` falls, in our own words (notes files, then `analysis/errors.ipynb`) | A: false positives, `wrong_calc` · B: false negatives | ⏳ needs B3 |
+| B3 | Read `detector/results.csv` (both tasks): which detectors beat the confidence baseline, given the CIs; and the 3-way confusion matrix (`three_way_confusion.png`) | B | 🟢 provisional run on all five settings (Dec 2; results on Yvette's laptop, not pushed; `LOG.md`); final after the A5 rule decisions |
+| B4 | **RQ2 (main contribution):** do detectors flag correct computed numbers, and does that support the hypothesis? (RQ2 cell in `analysis/stage2.ipynb`) | B | 🟢 provisional tables (Dec 2, not pushed); final after the A5 rule decisions |
+| B4 | RQ3: which layers and heads carry the signal; does a top-100-head detector keep most of the AUROC? (RQ3 cell) | B | 🟢 provisional tables (Dec 2, not pushed); final after the A5 rule decisions |
+| B4 | Bridge: does the lookback ratio fall as temperature rises? (bridge cell) | B | 🟢 provisional tables (Dec 2, not pushed); final after the A5 rule decisions |
+| B5 | Explain 10 false positives, 10 false negatives, and where `wrong_calc` falls, in our own words (notes files, then `analysis/errors.ipynb`) | A: false positives, `wrong_calc` · B: false negatives | 🟢 provisional examples (Dec 2, `b5_examples.md`, not pushed); final after the A5 rule decisions |
 | R1 | Optional: hand-check ~30 TAT-QA labels, then interpret the transfer (`detector/transfer_results.csv`) | A: TAT-QA subset, greedy · B: temp12, transfer · both: hand-check | ⏳ needs B3 and the R1 runs (`MANUAL_STEPS.md`, "R1 (optional)") |
 | R2 | Optional: write the hints by hand; check the counterparts; then, in our own words, what changes in the attention when a hallucination goes away (`hint_*.png`, `hint_results.csv`) | B | ⏳ needs B4 |
 | R3 | Report: own sections, then both edit the draft | both | ⏳ |

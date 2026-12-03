@@ -1,6 +1,8 @@
 # Running the features
 
-_Last updated: Nov 24._
+_Last updated: Dec 3._
+
+> **Done (Dec 3).** Every feature file exists: greedy and beam5 were run on the server (Nov 24) and again on the 8 GB laptop GPU (Nov 30), with identical counts; temp07, temp12 and topp09 were run on the laptop (Nov 30). Run notes are in `LOG.md`. The steps below stay for reruns, e.g. after a label-rule change.
 
 - **Part 1, now:** finish `greedy` and `beam5` and share the files.
 - **Part 2, only if asked:** run `temp07`, `temp12` and `topp09` on your server.
