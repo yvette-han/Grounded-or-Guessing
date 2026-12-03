@@ -2,7 +2,7 @@
 
 README §3: AI may write the code, but *"the analysis and the knowledge that you produce must be your own."* This file lists that work, plus the AI-written code we must understand. Claude adds items as it writes code; we tick them off. How to run each step: `MANUAL_STEPS.md`.
 
-_Last updated: Nov 23 (A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
+_Last updated: Nov 30 (greedy and beam5 feature files finished and checked: section 3 row B1–B2; Nov 23: A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
 
 ## This week: Yvette (Thu Nov 5 – Sun Nov 8)
 
@@ -186,7 +186,7 @@ Claude makes the plots and tables; reading them and drawing conclusions is ours.
 | A6 | RQ0: what decoding does to accuracy and fabrication, and why ("Our reading" in `analysis/stage1.ipynb`) | A | 🟢 provisional greedy + beam5 table, chart and executed notebook (Nov 23); final needs B-6 and the hand-check rules |
 | A6 | Stage 1 error analysis (Nov 23–29) | A | ⏳ needs A6 results |
 | A7 | Run `baseline/confidence.py` for your settings (a run) | A: greedy, beam5 · B: temp07, temp12, topp09 | A: 🟢 greedy and beam5 done Nov 23, **provisional** (fixed-code labels; UNLV GPU) · B: ⏳ needs B-6 |
-| B1–B2 | `features/extract.py --limit 20`: row sums ~1, lookback within 0–1 (B1 done); then the full run for your settings (B2 done) | B: the check · A, B: full runs | ⏳ needs A4 |
+| B1–B2 | `features/extract.py --limit 20`: row sums ~1, lookback within 0–1 (B1 done); then the full run for your settings (B2 done) | B: the check · A, B: full runs | 🟢 greedy and beam5 full runs done (Nov 30, provisional labels; `LOG.md`) · ⏳ temp07, temp12, topp09 |
 | Papers | Read the related papers: how they aggregate attention into features for hallucination detection, and which features we replicate. What we learned about the area goes in the report (office hours, `LOG.md`) | both | 🟢 ready |
 | B3 | Read `detector/results.csv` (both tasks): which detectors beat the confidence baseline, given the CIs; and the 3-way confusion matrix (`three_way_confusion.png`) | B | ⏳ needs A7, B2 |
 | B4 | **RQ2 (main contribution):** do detectors flag correct computed numbers, and does that support the hypothesis? (RQ2 cell in `analysis/stage2.ipynb`) | B | ⏳ needs B3 |
