@@ -5,7 +5,7 @@ CSE 354 Final Project · Report **Dec 11** (the poster session is cancelled)
 
 A language model reads part of a company's financial report and answers a question with numbers. Some numbers are **copied** from the report, some are **computed** from it (correctly or not), and some are **made up**. We test whether the model's own attention can tell these apart.
 
-**Status (Nov 17):** the code for every step (A1–A7, B0–B5, R1, R2) is written and passes its tests (`python -m pytest -q`). After office hours (summary in `LOG.md`), the main detector task is **hallucinated** numbers (fabricated or wrong_calc, §6.5), there is a 3-way classifier, and R2 is a new optional hint test. No run outputs are in the repo yet. Next: the Colab runs in [`MANUAL_STEPS.md`](MANUAL_STEPS.md), starting with A1 and the first 50 greedy answers, timed on the T4 to settle the scope.
+**Status (Dec 10):** the code for every step (A1–A7, B0–B5, R1, R2) is written and passes its tests (`python -m pytest -q`: 233 passed, 5 expected failures). Run outputs for all five decoding settings are in the repo: answers, labels, confidence, the Stage 1 table and chart, and the B3–B5 detector and Stage 2 outputs (attention feature files stay in the shared Drive folder). The runs used the Yin lab V100, the UNLV server and an RTX 4060 laptop, not a Colab T4 (`LOG.md`). Both hand-check sheets are in and the agreement is in `LOG.md`; sheet A's labels were suggested by Claude Fable 5.2 and reviewed by Eduardo. All labels and results are still **provisional** until we decide whether §6.3 changes (`MANUAL_STEPS.md`, Hand-check step 7). R1, R2 and B0 have no outputs.
 
 ---
 
