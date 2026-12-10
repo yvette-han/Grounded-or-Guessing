@@ -2,7 +2,7 @@
 
 README §3: AI may write the code, but *"the analysis and the knowledge that you produce must be your own."* This file lists that work, plus the AI-written code we must understand. Claude adds items as it writes code; we tick them off. How to run each step: `MANUAL_STEPS.md`.
 
-_Last updated: Dec 10 (A5: Eduardo's hand-check sheet merged and `labels/agreement.py` run on both sheets, key and disagreements committed: section 3 row A5; B3–B5 results pushed: rows B3, B4, B5). Dec 3 (Yvette's Nov 30–Dec 2 runs: temp07, temp12, topp09 generated, labeled and scored for confidence; features for all five settings; provisional B3, B4, B5 runs: section 3 rows A3, A4, A7, B1–B2, B3, B4, B5). Nov 30: greedy and beam5 feature files finished and checked (section 3 row B1–B2); Nov 23: A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
+_Last updated: Dec 10 (A5: Eduardo's hand-check sheet merged and `labels/agreement.py` run on both sheets, key and disagreements committed: section 3 row A5; B3–B5 results pushed: rows B3, B4, B5; `analysis/edge_cases.py` and its tables: sections 1 and 2, row B5). Dec 3 (Yvette's Nov 30–Dec 2 runs: temp07, temp12, topp09 generated, labeled and scored for confidence; features for all five settings; provisional B3, B4, B5 runs: section 3 rows A3, A4, A7, B1–B2, B3, B4, B5). Nov 30: greedy and beam5 feature files finished and checked (section 3 row B1–B2); Nov 23: A-2 code check: section 2 (A)/(both) files checked, `Check` lines under A1–A7, edge cases in `tests/test_numbers.py`; earlier: merged main into `eduardo`; review fixes: LaTeX `\%`, month skip, comma constants, `run_name` in three_way/hint_test; provisional greedy/beam5 labels, Stage 1 table and confidence; float32 for attention features)._
 
 ## This week: Yvette (Thu Nov 5 – Sun Nov 8)
 
@@ -117,6 +117,8 @@ Each choice is also in `LOG.md`. Keep it, change it, or replace it; once we deci
 - [ ] **B5:** the detector analyzed is the learned one with the best **val** AUROC (`--detector` / `DETECTOR` picks another)
 - [ ] **B5:** the 10 + 10 examples are a seeded random sample of the test errors; `--pick extreme` / `PICK = "extreme"` takes the most confident errors instead
 - [ ] **B5:** false positive = a flagged `copied` or `computed` number (a flagged `question` number doesn't count); false negative = a hallucinated (`fabricated` or `wrong_calc`) number that isn't flagged
+- [ ] **A5/B5 (Dec 10):** `analysis/edge_cases.py` counts the numbers each labeling-rule question touches and changes no label. Tolerance-only = no matching report number (copied) or gold value (computed) within 0.1%; a repeat = a `fabricated` number exactly equal (sign ignored) to a `wrong_calc` number earlier in the same answer; footnote = every report number it matches is written like `( 1 )`; "constant not near a calculation" (no arithmetic sign or word within 15 characters) and "near a malformed number" (a comma then 4 digits, or then 1–2 digits and no more, within 6 characters) are rough text patterns, not rules
+- [ ] **B5 (Dec 10):** the repeat table compares each group's test-split scores with all test `copied` + `computed` numbers (AUROC, 95% CI from 1,000 resamples of reports); "flagged" uses the main task's val-tuned threshold; the lookback-by-label table is `stage2_bridge.csv` reshaped, pooled by count
 
 **R1 (both)**
 
@@ -164,6 +166,7 @@ README §3: each of us can explain every file in our folders line by line, and h
 - [ ] `detector/three_way.py`: check the hand-worked per-class F1, macro-F1 and confusion matrix in `tests/test_three_way.py`; Nov 23: config via `load_config`, folders via `run_dir`
 - [ ] `analysis/stage2.py` and `analysis/stage2.ipynb`: check `tests/test_stage2.py`
 - [ ] `analysis/errors.py` and `analysis/errors.ipynb`: check `tests/test_errors.py`; Nov 23: stops if a test score's row no longer matches the labels file
+- [ ] `analysis/edge_cases.py` (Dec 10): check `tests/test_edge_cases.py` (repeat flag, tolerance/footnote/gold checks, pooled lookback, group AUROCs)
 - [ ] `analysis/hint_test.py` (R2): check `tests/test_hint_test.py` (gold program numbers, focus choice, counterpart matching); Nov 23: `load_config`/`run_dir`, `model` check and field, unlabelable new answers skipped
 
 **R1 (both)**
@@ -192,7 +195,7 @@ Claude makes the plots and tables; reading them and drawing conclusions is ours.
 | B4 | **RQ2 (main contribution):** do detectors flag correct computed numbers, and does that support the hypothesis? (RQ2 cell in `analysis/stage2.ipynb`) | B | 🟢 provisional tables (Dec 2, pushed Dec 10); final after the A5 rule decisions |
 | B4 | RQ3: which layers and heads carry the signal; does a top-100-head detector keep most of the AUROC? (RQ3 cell) | B | 🟢 provisional tables (Dec 2, pushed Dec 10); final after the A5 rule decisions |
 | B4 | Bridge: does the lookback ratio fall as temperature rises? (bridge cell) | B | 🟢 provisional tables (Dec 2, pushed Dec 10); final after the A5 rule decisions |
-| B5 | Explain 10 false positives, 10 false negatives, and where `wrong_calc` falls, in our own words (notes files, then `analysis/errors.ipynb`) | A: false positives, `wrong_calc` · B: false negatives | 🟢 provisional examples (Dec 2, `b5_examples.md`, pushed Dec 10); final after the A5 rule decisions |
+| B5 | Explain 10 false positives, 10 false negatives, and where `wrong_calc` falls, in our own words (notes files, then `analysis/errors.ipynb`) | A: false positives, `wrong_calc` · B: false negatives | 🟢 provisional examples (Dec 2, `b5_examples.md`, pushed Dec 10); edge-case counts and the repeat and lookback-by-label tables (`analysis/figures/edge_*`, Dec 10, `analysis/edge_cases.py`); final after the A5 rule decisions |
 | R1 | Optional: hand-check ~30 TAT-QA labels, then interpret the transfer (`detector/transfer_results.csv`) | A: TAT-QA subset, greedy · B: temp12, transfer · both: hand-check | ⏳ needs B3 and the R1 runs (`MANUAL_STEPS.md`, "R1 (optional)") |
 | R2 | Optional: write the hints by hand; check the counterparts; then, in our own words, what changes in the attention when a hallucination goes away (`hint_*.png`, `hint_results.csv`) | B | ⏳ needs B4 |
 | R3 | Report: own sections, then both edit the draft | both | ⏳ |

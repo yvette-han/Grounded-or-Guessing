@@ -2,7 +2,7 @@
 
 Claude writes the code. We run it on Colab, check the output, and write the analysis. Tick items off in `ANALYSIS_TODO.md` as you finish them.
 
-_Last updated: Dec 3: feature runs done for all five settings (`RUN_FEATURES.md` kept for reruns). Before that, Nov 24: `RUN_FEATURES.md` added._
+_Last updated: Dec 10: B-8 edge-case counts and tables (`analysis/edge_cases.py`) added and run. Dec 3: feature runs done for all five settings (`RUN_FEATURES.md` kept for reruns). Before that, Nov 24: `RUN_FEATURES.md` added._
 
 **Contents:** [Who does what](#who-does-what) · [Timeline](#timeline) · [Setup and sharing](#setup-and-sharing) · [Eduardo (Person A)](#eduardo-person-a) · [Yvette (Person B)](#yvette-person-b) · [Hand-check](#hand-check) · [Script options and checks](#script-options-and-checks) · [R1 (optional)](#r1-optional) · [R2 (optional)](#r2-optional) · [Other models (optional)](#other-models-optional)
 
@@ -37,7 +37,7 @@ Running a script doesn't change who owns it. By Dec 11, each of us must be able 
 | Nov 16–22 | A-6 Stage 1 results (needs B-6) | B-7 detectors (needs A-5) |
 | Nov 23–29 | A-7 Stage 1 error analysis | B-8 Stage 2 analysis + B5 examples 🔁 |
 | Nov 30–Dec 6 | A-8 B5 false positives · report · optional R1 | B-9 B5 false negatives · report · optional R1 or R2 |
-| Dec 7–10 | A-10 report edits | B-11 report edits |
+| Dec 7–10 | A-10 report edits | B-11 report edits · edge-case tables (`analysis/edge_cases.py`) ✅ |
 
 **Label after Nov 14, not before.** If the hand-check changes the rules (README §6.3), every label, confidence score and feature file must be redone. Generating answers doesn't depend on the rules, so generate first. The one exception is the first 50 greedy answers, which the hand-check needs.
 
@@ -256,6 +256,7 @@ Your settings: `temp07`, `temp12`, `topp09`. **This week (Nov 5–8): B-0, B-1, 
 
 - Open `analysis/stage2.ipynb`, set `FEATURES_DIR = Path(SHARED) / "features"` in the first code cell, run all, and write the three "Our reading" cells. (Or run `!python analysis/stage2.py --features-dir {SHARED}/features`.)
 - Make the B5 examples for both of you: `!python analysis/errors.py`
+- Edge-case counts and tables (Dec 10, done): `!python analysis/edge_cases.py` (~30 s, after `train_eval.py` and `stage2.py`). Check that the labeled-number total it prints matches `LOG.md` (49,809). Push `analysis/figures/edge_*`. Rerun it if the labels change.
 - Push `analysis/stage2.ipynb`, `analysis/figures/stage2_*` and `analysis/figures/b5_*`; tell Eduardo. 🔁
 
 **B-9 · B5: false negatives.** In `analysis/notes/b5_B.md`, explain each of the 10 false negatives, then the pattern. Push. At the end, one of us copies `b5_A.md` and `b5_B.md` into `analysis/errors.ipynb`.
