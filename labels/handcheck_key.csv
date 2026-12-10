@@ -1,0 +1,51 @@
+﻿row,id,number,auto_label
+1,CE/2014/page_16.pdf-1,$85 million,copied
+2,MSI/2005/page_64.pdf-4,100%,copied
+3,AMT/2008/page_60.pdf-2,100,constant
+4,MA/2009/page_112.pdf-3,0.67,computed
+5,UNP/2012/page_55.pdf-3,100,constant
+6,STT/2011/page_85.pdf-1,"1,145",copied
+7,INTC/2013/page_47.pdf-4,100,constant
+8,BLL/2010/page_39.pdf-3,2.36,copied
+9,AMT/2003/page_85.pdf-3,"$8,080,430",fabricated
+10,UPS/2015/page_35.pdf-1,$158.07,copied
+11,PNC/2009/page_51.pdf-2,3,constant
+12,UNP/2012/page_55.pdf-3,"18,508",copied
+13,STT/2009/page_73.pdf-3,"$5,416,300,000",fabricated
+14,IPG/2013/page_22.pdf-3,$16.91,copied
+15,AMT/2003/page_85.pdf-3,"$8,080,430",fabricated
+16,LMT/2016/page_52.pdf-2,$9270.33 million,copied
+17,ZBH/2007/page_54.pdf-1,$104.3 million,copied
+18,RCL/2017/page_38.pdf-3,832.38,computed
+19,STT/2001/page_85.pdf-2,$1,fabricated
+20,UPS/2015/page_35.pdf-1,103.88,copied
+21,CB/2008/page_243.pdf-3,100,constant
+22,ABMD/2012/page_79.pdf-4,"26,000",fabricated
+23,AES/2017/page_85.pdf-2,42,copied
+24,CB/2008/page_243.pdf-3,100,constant
+25,RCL/2017/page_38.pdf-3,385.47,copied
+26,FIS/2016/page_64.pdf-3,1731,copied
+27,UPS/2015/page_35.pdf-1,$160.61,copied
+28,CB/2008/page_243.pdf-3,0.0741,computed
+29,GS/2013/page_72.pdf-2,50.85%,fabricated
+30,IPG/2013/page_22.pdf-3,$16.91,copied
+31,BLL/2010/page_39.pdf-3,100,constant
+32,MRO/2008/page_135.pdf-1,$90 million,fabricated
+33,AAL/2018/page_13.pdf-4,"$6,180",copied
+34,ZBH/2007/page_54.pdf-1,17.57%,computed
+35,FIS/2016/page_64.pdf-3,-5.34,computed
+36,C/2018/page_255.pdf-2,$1451,copied
+37,IPG/2013/page_22.pdf-3,$16.91,copied
+38,ABMD/2012/page_79.pdf-4,100,constant
+39,ADI/2011/page_92.pdf-2,-$286,copied
+40,BLL/2010/page_39.pdf-3,0.2034,computed
+41,FIS/2016/page_64.pdf-3,1731,copied
+42,CB/2008/page_243.pdf-3,"12,297",copied
+43,RSG/2017/page_74.pdf-2,$37 million,computed
+44,STT/2001/page_85.pdf-2,3047 million,fabricated
+45,PKG/2011/page_14.pdf-1,48,computed
+46,GS/2015/page_74.pdf-2,100,constant
+47,UPS/2015/page_35.pdf-1,100.00,copied
+48,ABMD/2012/page_79.pdf-4,"40,000",copied
+49,ADI/2011/page_92.pdf-2,"$18,447",copied
+50,ABMD/2012/page_79.pdf-4,"26,000",fabricated
