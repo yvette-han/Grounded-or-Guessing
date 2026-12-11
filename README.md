@@ -5,7 +5,7 @@ CSE 354 Final Project · Report **Dec 11** (the poster session is cancelled)
 
 A language model reads part of a company's financial report and answers a question with numbers. Some numbers are **copied** from the report, some are **computed** from it (correctly or not), and some are **made up**. We test whether the model's own attention can tell these apart.
 
-**Status (Dec 10):** the code for every step (A1–A7, B0–B5, R1, R2) is written and passes its tests (`python -m pytest -q`: 233 passed, 5 expected failures). Run outputs for all five decoding settings are in the repo: answers, labels, confidence, the Stage 1 table and chart, and the B3–B5 detector and Stage 2 outputs (attention feature files stay in the shared Drive folder). The runs used the Yin lab V100, the UNLV server and an RTX 4060 laptop, not a Colab T4 (`LOG.md`). Both hand-check sheets are in and the agreement is in `LOG.md`; sheet A's labels were suggested by Claude Fable 5.2 and reviewed by Eduardo. A5 decision (Dec 11, `LOG.md`): the A5 agreement is A vs B (90%), so the §6.3 rules stay and the labels and results in the repo are the ones the report uses. R1, R2 and B0 have no outputs.
+**Status (Dec 10):** the code for every step (A1–A7, B0–B5, R1, R2) is written and passes its tests (`python -m pytest -q`: 233 passed, 5 expected failures). Run outputs for all five decoding settings are in the repo: answers, labels, confidence, the Stage 1 table and chart, and the B3–B5 detector and Stage 2 outputs (the attention feature files, ~50 MB per setting, are not in the repo: they are on Yvette's laptop, and `features/extract.py` regenerates them). The runs used the Yin lab V100, the UNLV server and an RTX 4060 laptop, not a Colab T4 (`LOG.md`). Both hand-check sheets are in and the agreement is in `LOG.md`; sheet A's labels were suggested by Claude Fable 5.2 and reviewed by Eduardo. A5 decision (Dec 11, `LOG.md`): the A5 agreement is A vs B (90%), so the §6.3 rules stay and the labels and results in the repo are the ones the report uses. R1, R2 and B0 have no outputs.
 
 ---
 
@@ -143,7 +143,7 @@ labels/                 A: label.py         → numbers_{setting}.jsonl, handche
                            agreement.py     → hand-check agreement (A5)
 baseline/               A: confidence.py    → confidence_{setting}.npz
 features/               B: attention.py     lookback and HF energy
-                           extract.py       → {setting}.npz (kept in our shared Drive folder)
+                           extract.py       → {setting}.npz (not in git; on Yvette's laptop)
 detector/               B: train_eval.py    → results.csv, test_scores.csv
                            three_way.py     → three_way_results.csv, three_way_confusion.csv, three_way_predictions.csv
                         R1: transfer.py     → transfer_results.csv, tatqa_scores.csv
@@ -236,7 +236,7 @@ Both stages read and write these exact formats. If one changes, update this tabl
 | `gen/answers_{setting}.jsonl` | A | generated answer | `id, setting, prompt, answer_text, prompt_len, ctx_start, ctx_end, n_new_tokens, hit_max_tokens` (`ctx_*`: the report's token span, half-open: `ids[ctx_start:ctx_end]`) |
 | `labels/numbers_{setting}.jsonl` | A | number in an answer | `id, setting, number_text, value, char_start, char_end, tok_start, tok_end, label` (`tok_*`: the digits' tokens **within the answer**, half-open; `char_*`: the whole mention in `answer_text`) |
 | `baseline/confidence_{setting}.npz` | A | number | `mean_logprob, min_logprob, mean_entropy, label, id, row` (`row`: line in `labels/numbers_{setting}.jsonl`, the join key) |
-| `features/{setting}.npz` | B | number | `lookback[L×H], hf_ctx[C×L×H], hf_gen[C×L×H], hf_cutoffs, label, id, row` (C = one per `hf_cutoffs` value, float16; same `row` as the confidence file). Kept in our shared Drive folder, not git |
+| `features/{setting}.npz` | B | number | `lookback[L×H], hf_ctx[C×L×H], hf_gen[C×L×H], hf_cutoffs, label, id, row` (C = one per `hf_cutoffs` value, float16; same `row` as the confidence file). Not in git (kept on Yvette's laptop); `features/extract.py` regenerates them |
 | `detector/results.csv` | B | task and detector | `task, detector, auroc, auroc_ci_low, auroc_ci_high, f1, f1_ci_low, f1_ci_high, threshold, val_auroc, C, hf_cutoff, n_features, n_train, n_val, n_test, n_test_positive, n_test_fabricated, n_test_wrong_calc` (`task`: `hallucinated` or `fabricated`, §6.5) |
 | `detector/test_scores.csv` | B | test number (every label) | `setting, row, id, report, label`, then per detector of the main task its score and `{detector}_flagged` (score ≥ val-tuned threshold), and the same for the extra task as `fabricated_{detector}`, `fabricated_{detector}_flagged` |
 | `detector/three_way_results.csv` | B | detector | `detector, macro_f1 (+ CI), accuracy, recall_copied, recall_computed, recall_hallucinated, val_macro_f1, C, hf_cutoff, n_features, n_train, n_val, n_test, n_test_{class}` |
