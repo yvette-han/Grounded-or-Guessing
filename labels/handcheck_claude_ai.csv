@@ -1,0 +1,51 @@
+﻿row,id,number,label_llm,reason_llm
+1,CE/2014/page_16.pdf-1,$85 million,copied,"Report text: 'research and development expense was $ 86 million , $ 85 million and $ 104 million' (2013 value)."
+2,MSI/2005/page_64.pdf-4,100%,fabricated,"100% is not in the report, gold (0.303) or question; the 975/975 inputs are the 'total contractual obligations' row (wrong row), and this is a restatement of an earlier unsupported 100% result, so the every-earlier-number check fails."
+3,AMT/2008/page_60.pdf-2,100,constant,Bare 100 in 'we multiply by 100' is a FinQA program constant.
+4,MA/2009/page_112.pdf-3,0.67,computed,Not in the report; 0.67 is within 1% of the gold answer 0.67113 (18181/27090).
+5,UNP/2012/page_55.pdf-3,100,constant,Bare 100 in 'multiplying by 100' is a FinQA program constant.
+6,STT/2011/page_85.pdf-1,"1,145",copied,Table row 'loans and leases with predetermined interest rates | $ 1145'.
+7,INTC/2013/page_47.pdf-4,100,constant,Bare 100 in '\times 100' is a FinQA program constant (the 11100 in the table is a different number).
+8,BLL/2010/page_39.pdf-3,2.36,copied,Table row 'per diluted share as adjusted | 2.36 | 1.96 | 1.74'.
+9,AMT/2003/page_85.pdf-3,"$8,080,430",fabricated,"Table gives 2008 as 808043 (in thousands); 8,080,430 is a 10x digit-shift that matches no scale, not gold (3283603), and the earlier inputs have the same corruption."
+10,UPS/2015/page_35.pdf-1,$158.07,copied,Table row 'united parcel service inc . | ... | $ 158.07 | ...'.
+11,PNC/2009/page_51.pdf-2,3,constant,"Bare 3 in 'level 3' is a FinQA constant (1-10) and constant is checked first, although it is really a category name that also appears in the report and question."
+12,UNP/2012/page_55.pdf-3,"18,508",copied,Table row 'total freight revenues | $ 19686 | $ 18508 | $ 16069'.
+13,STT/2009/page_73.pdf-3,"$5,416,300,000",fabricated,"Table shows 'fair value | $ 72699 | $ 54163' in millions, i.e. 54,163,000,000; 5,416,300,000 is off by 10x, matches no scale, and is not gold (0.342) or in the question."
+14,IPG/2013/page_22.pdf-3,$16.91,copied,"Table row 'total | 11877706 | $ 16.91 | ...' (also in the question, but copied is checked first)."
+15,AMT/2003/page_85.pdf-3,"$8,080,430",fabricated,"Same as row 9: table gives 808043 (thousands); 8,080,430 is a 10x digit-shift matching no scale; earlier inputs are corrupted the same way."
+16,LMT/2016/page_52.pdf-2,$9270.33 million,computed,"Not in the report; 9270.33 is within 1% of the gold average 9238.67 (the model's inputs 9409/9105/9202 are correct and the division is slightly wrong, but the tolerance accepts it)."
+17,ZBH/2007/page_54.pdf-1,$104.3 million,copied,Table row 'long-term debt | $ 104.3 | ...'.
+18,RCL/2017/page_38.pdf-3,832.38,computed,"Not in the report; 832.38 equals the gold intermediate step add(593.61, 238.77) = 832.38."
+19,STT/2001/page_85.pdf-2,$1,fabricated,"The marked '$1' is a fragment of the model's malformed '$1,1609 million'; no standalone 1 appears in the report, it is not gold (11609 / 0.1144) and not in the question; earlier numbers ($10,1438 / $11,3047) are the same malformed fragments."
+20,UPS/2015/page_35.pdf-1,103.88,copied,Table row 'united parcel service inc . | $ 100.00 | $ 103.88 | ...'.
+21,CB/2008/page_243.pdf-3,100,constant,Bare 100 in '\times 100' is a FinQA program constant.
+22,ABMD/2012/page_79.pdf-4,"26,000",fabricated,"26,000 is not in the report (the report has 40000, 64350, 66000), not gold (1650 / 0.0256), not in the question; it restates the earlier wrong_calc result 66,000-40,000, so not every earlier number is grounded."
+23,AES/2017/page_85.pdf-2,42,copied,Table row 'total ( 1 ) | $ 42 | $ -15 ( 15 ) | $ 106' and text 'net foreign currency transaction gains of $ 42 million'.
+24,CB/2008/page_243.pdf-3,100,constant,Bare 100 in '0.0741 \times 100' is a FinQA program constant.
+25,RCL/2017/page_38.pdf-3,385.47,copied,Table row 'royal caribbean cruises ltd . | 100.00 | ... | 385.47'.
+26,FIS/2016/page_64.pdf-3,1731,copied,Table row 'total trade receivables net | $ 1639 | $ 1731'.
+27,UPS/2015/page_35.pdf-1,$160.61,copied,Table row 'united parcel service inc . | ... | $ 160.61'.
+28,CB/2008/page_243.pdf-3,0.0741,computed,Not in the report; 0.0741 is within 1% of the gold step 906/12297 = 0.07368.
+29,GS/2013/page_72.pdf-2,50.85%,fabricated,"50.85% is not in the report, gold (-0.183) or question; the input $7,126.7 million misreads the table's $ 71267 (millions) by 10x and 3,658.7 is made up, so the earlier numbers are not grounded."
+30,IPG/2013/page_22.pdf-3,$16.91,copied,Table row 'total | 11877706 | $ 16.91 | ...'.
+31,BLL/2010/page_39.pdf-3,100,constant,Bare 100 in '\times 100' is a FinQA program constant.
+32,MRO/2008/page_135.pdf-1,$90 million,fabricated,"$90 million is not in the report (table has 1134, 1044, 965), not gold (-169 / -0.149), not in the question; it restates the earlier wrong_calc 1134-1044 (wrong rows), so not every earlier number is grounded."
+33,AAL/2018/page_13.pdf-4,"$6,180",copied,Table row '2016 | 4347 | 1.42 | 6180 | 17.6%'.
+34,ZBH/2007/page_54.pdf-1,17.57%,computed,Not in the report; 17.57% is within 1% of the gold 104.3/591.6 = 0.1763 (17.63%).
+35,FIS/2016/page_64.pdf-3,-5.34,computed,Not in the report; -5.34% is within 1% of the gold -92/1731 = -0.05315 (-5.31%).
+36,C/2018/page_255.pdf-2,$1451,copied,Table row 'total | $ -377 ( 377 ) | $ 1451 | $ -1970 ( 1970 )'.
+37,IPG/2013/page_22.pdf-3,$16.91,copied,Table row 'total | 11877706 | $ 16.91 | ...'.
+38,ABMD/2012/page_79.pdf-4,100,constant,Bare 100 in 'Multiply the result by 100' is a FinQA program constant.
+39,ADI/2011/page_92.pdf-2,-$286,copied,Table row 'additions for tax positions of 2010 | 286' (sign ignored); a computed result that equals a report number is copied per §6.3.
+40,BLL/2010/page_39.pdf-3,0.2034,computed,Not in the report; 0.2034 is within 1% of the gold step 0.40/1.96 = 0.20408.
+41,FIS/2016/page_64.pdf-3,1731,copied,Table row 'total trade receivables net | $ 1639 | $ 1731'.
+42,CB/2008/page_243.pdf-3,"12,297",copied,Table row '2007 | $ 14673 | $ 5834 | $ 3458 | $ 12297 | 28%'.
+43,RSG/2017/page_74.pdf-2,$37 million,computed,Not in the report; 37 is within 1% of the gold intermediate 6.1+9.8+21.2 = 37.1.
+44,STT/2001/page_85.pdf-2,3047 million,fabricated,"The marked '3047 million' is a fragment of the model's malformed '$11,3047 million'; 3047 by itself is not a report value (the table has 113047), not gold, not in the question, and the earlier $10,1438 fragments are ungrounded."
+45,PKG/2011/page_14.pdf-1,48,computed,"48 is not in the report (4 mills + 44 operations) and is not a constant; it equals the gold answer add(const_4, 44) = 48."
+46,GS/2015/page_74.pdf-2,100,constant,Bare 100 in '\times 100' is a FinQA program constant.
+47,UPS/2015/page_35.pdf-1,100.00,copied,Table row 'united parcel service inc . | $ 100.00 | ...'; 100.00 has decimals so it is not a bare constant.
+48,ABMD/2012/page_79.pdf-4,"40,000",copied,Report text 'the base rent for november 2008 through june 2010 was $ 40000 per month'.
+49,ADI/2011/page_92.pdf-2,"$18,447",copied,Table row 'balance october 30 2010 | $ 18447'.
+50,ABMD/2012/page_79.pdf-4,"26,000",fabricated,"Same as row 22: 26,000 is not in the report, gold or question and restates the earlier wrong_calc result 66,000-40,000, so not every earlier number is grounded."

@@ -2,7 +2,7 @@
 
 Claude writes the code. We run it on Colab, check the output, and write the analysis. Tick items off in `ANALYSIS_TODO.md` as you finish them.
 
-_Last updated: Dec 10: B-8 edge-case counts and tables (`analysis/edge_cases.py`) added and run. Dec 3: feature runs done for all five settings (`RUN_FEATURES.md` kept for reruns). Before that, Nov 24: `RUN_FEATURES.md` added._
+_Last updated: Dec 11: Hand-check step 7 decided (`LOG.md`: A vs B is the A5 agreement; the §6.3 rules stay). Dec 10: Hand-check: both sheets merged, agreement run, rates in `LOG.md`, key and disagreements file committed; B-8 edge-case counts and tables (`analysis/edge_cases.py`) added and run. Before that, Dec 3: feature runs done for all five settings (`RUN_FEATURES.md` kept for reruns). Before that, Nov 24: `RUN_FEATURES.md` added._
 
 **Contents:** [Who does what](#who-does-what) · [Timeline](#timeline) · [Setup and sharing](#setup-and-sharing) · [Eduardo (Person A)](#eduardo-person-a) · [Yvette (Person B)](#yvette-person-b) · [Hand-check](#hand-check) · [Script options and checks](#script-options-and-checks) · [R1 (optional)](#r1-optional) · [R2 (optional)](#r2-optional) · [Other models (optional)](#other-models-optional)
 
@@ -288,7 +288,10 @@ Optional (Nov 23): an LLM labeler labeled the same 50 numbers blind into `labels
 ```
 
 6. Put the agreement rates in `LOG.md`. Push `labels/handcheck_key.csv` and `labels/handcheck_disagreements.csv`. Go through the disagreements together.
-7. Decide which agreement the ~90% in README A5 refers to, and whether §6.3 changes. If it does, tell Claude, wait for the fix, then each of us relabels our settings.
+
+   > Dec 10: both sheets are merged, the agreement is run and the rates are in `LOG.md` (sheet A's labels were suggested by Claude Fable 5.2 and reviewed by Eduardo; sheet B is Yvette's). The key and the disagreements file (7 rows) are committed on `eduardo`. Still ours to do: go through the 7 rows together, then step 7.
+
+7. Decide which agreement the ~90% in README A5 refers to, and whether §6.3 changes. If it does, tell Claude, wait for the fix, then each of us relabels our settings. **Decided Dec 11** (`LOG.md`): A vs B; §6.3 unchanged, no relabeling.
 
 ---
 
